@@ -74,3 +74,7 @@ footer b{margin:0 .18em}#download{gap:4px}#download svg{width:14px}small{font-si
 }
 @media(max-width:365px){.logo span{font-size:14px}.edition{font-size:10px}.logo{font-size:14px}.logo img{width:27px;height:27px}footer{flex-direction:column-reverse;gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.primary small{background:#ffffff20;color:#fff;letter-spacing:.02em;font-weight:400;padding:2px 8px;font-size:11px}.primary:has(small){gap:12px}@media(max-width:360px){.primary small{font-size:10px;padding:2px 4px}.primary:has(small){gap:7px}}
+@media(max-width:400px){.logo span{font-size:14px}.logo{gap:4px;font-size:15px}.edition{font-size:10px}.logo img{width:28px;height:28px}}
+@media(max-width:740px) and (max-height:715px){header{padding-top:14px}.hero{padding:25px 0 17px;gap:10px}.intro p{margin:8px 0 15px}.gallery{gap:14px}footer{padding:11px 0 12px}}
+@media(max-width:345px){.edition i{display:none}.logo span{font-size:13px}.logo{font-size:14px}}

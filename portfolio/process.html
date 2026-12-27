@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf9f4"><link rel="icon" href="media/mark.svg"><link rel="stylesheet" href="style.css"><title>留一格 · 产品迭代复盘 | 杜承霖</title>
+<meta name="description" content="从网页原型到鸿蒙 1.2.1，杜承霖复盘留一格的产品需求、优先级、交互取舍与测试验证。">
+<link rel="stylesheet" href="process.css"></head>
+<body class="process"><header><a class="logo" href="index.html" aria-label="留一格 KeepFrame 首页"><img src="media/mark.svg" width="40" height="40" alt="">留一格 <span>KeepFrame</span></a><a class="crosslink" href="index.html">返回体验页<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+<main>
+<section class="lead">
+<div class="pitch"><div class="eyebrow">留一格　/　产品迭代复盘</div>
+<h1>从「该删哪张」到<br>「<em>留下以后呢</em>」</h1>
+<p>想腾出空间时，连拍里哪张可以删？准备旅行时，收藏的攻略又藏在哪张截图里？我把这两件事放进同一个筛选流程。</p>
+<p>首页只有四个快捷入口。我先后换掉两个，让普通照片也能去水印，让收藏的内容能变成行动计划。</p>
+<div class="byline">杜承霖　·　独立负责需求分析、产品设计、开发与验收</div>
+</div>
+<figure class="changes"><figcaption>首页快捷入口 <span>三个版本对照</span></figcaption>
+<div class="strip"><span>1.0.0</span><div><img src="media/home1.0.0.png" alt="全部照片、表情包、图纸专栏、我的收藏"></div></div><div class="strip"><span>1.1.0</span><div><img src="media/home1.1.0.png" alt="全部照片、一键去水印、图纸专栏、我的收藏"></div></div><div class="strip"><span>1.2.0</span><div><img src="media/home-mobile.png" alt="全部照片、一键去水印、行动目录、我的收藏"></div></div>
+</figure>
+</section>
+<nav aria-label="复盘章节"><a href="#history">版本历程</a><a href="#experiment">删除流程对比</a><a href="#check">验收与下一步</a></nav>
+<section id="history" class="chapter rail">
+<div class="heading"><div class="eyebrow">01　/　需求与优先级</div><h2>每次改版，<br>先解决哪件事？</h2><p>我用两个问题排优先级。这个问题会让人无法完成整理吗？一旦做错，还能不能挽回？因此，先打通图库访问，再减少重复操作，同时保留删除前的核对。</p>
+<button class="toggle-all" type="button" hidden>展开全部版本</button></div>
+<div class="timeline"><details open><summary><span class="meta"><strong>网页原型</strong>定义问题</span><span class="decision">相册里有两类积压</span><i aria-hidden="true"></i></summary><div class="reason"><p>一类是连拍和临时截图，想删又怕误删。另一类是旅行攻略和设计参考，存下后很难再用起来。我先做了能直接操作的示例相册，把筛选、收藏和空间提醒放进同一条流程。</p><p>先让体验者用示例完成一次整理，再决定是否授权访问图库。</p><a href="https://suguanyu2489762653-boop.github.io/keepframe/">体验早期原型<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><details ><summary><span class="meta"><strong>1.0.0</strong>平台选择</span><span class="decision">先让应用找出重复照片</span><i aria-hidden="true"></i></summary><div class="reason"><p>网页要求先选文件，恰好把寻找重复照片的工作交还给了用户。我保留网页作为免安装入口，同时做了鸿蒙原生应用。用户主动授权后，应用可以分批读取授权范围内的图库，并在下次打开时检查新增文件。</p><p>首次扫描只读。拒绝授权仍可体验示例，断开连接可停止后续扫描。</p><a href="design.html#part4">查看空间提醒<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><details ><summary><span class="meta"><strong>1.1.0</strong>需求取舍</span><span class="decision">把「表情包」换成「一键去水印」</span><i aria-hidden="true"></i></summary><div class="reason"><p>最初我把保存、去水印和归档捆在表情包模块里。但一张普通图片也有同样的处理需求。于是我移除了独立的表情包模块，让单张和批量处理共用一个入口，结果另存为副本。</p><p>相似照片也改成按组连续处理。每组仍由用户决定保留哪张，减少来回找下一组的操作。</p><a href="design.html#part0">看双图对比<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><details ><summary><span class="meta"><strong>1.2.0</strong>功能重组</span><span class="decision">给收藏一个比「存起来」更明确的去处</span><i aria-hidden="true"></i></summary><div class="reason"><p>建筑与城乡规划是我的学科背景，图纸曾经独占首页入口。我把它收进行动目录，让所有收藏都能按主题整理。比如收藏海边照片后，可以从原图出发，核对地点、查路线，再安排时间。</p><p>设备端识别画面和截图文字，结合笔记匹配计划步骤。保留原图和修改入口，让用户能纠正误判。</p><a href="design.html#part3">看收藏如何生成计划<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><details ><summary><span class="meta"><strong>1.2.0</strong>降低操作成本</span><span class="decision">把规则从单张图片移到整页</span><i aria-hidden="true"></i></summary><div class="reason"><p>逐张设置截图期限，比直接清理还费事。我把时间设置移到截图页，单张浏览沿用筛选手势。到期检查时，收藏、关联灵感卡片、锁定和敏感截图会被跳过。</p><p>同时支持沉浸筛选断点续看和相似组全部删除。对整组都不满意时，也不用强留一张。</p><a href="design.html#part2">看截图清理规则<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><details ><summary><span class="meta"><strong>1.2.1</strong>风险控制</span><span class="decision">把连续判断和最终删除分开</span><i aria-hidden="true"></i></summary><div class="reason"><p>测试机上，每删一张都要经过应用和系统的连续确认。我把下滑改成标记，允许随时撤回，退出时再核对清单。下次可以接着浏览，但上轮未确认的删除不会自动执行。</p><p>优先保留核对机会。这次只改沉浸筛选和截图浏览，其他删除入口仍按原流程确认。</p><a href="#experiment">看新旧版本实测<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><details ><summary><span class="meta"><strong>公测准备</strong>交付验收</span><span class="decision">从测试机能运行，到准备对外分发</span><i aria-hidden="true"></i></summary><div class="reason"><p>首次尝试上传时，华为后台返回 993。核对包名、应用 ID 和签名后，我把本地调试签名换成了配套的发布证书和发布 Profile，并核对相册读写权限、版本及打包资源。</p><p>发布包已通过本地验签。公测尚未开放，简历入口保留网页原型和新版演示，方便不同设备的访客体验。</p><a href="demo.html">观看新版演示<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details></div>
+</section>
+<section id="experiment" class="chapter">
+<div class="eyebrow">02　/　关键决策 · 沉浸筛选</div>
+<h2>连续下滑，何时确认删除？</h2>
+<p class="lede">如果每次下滑都提交删除，用户会不断停下来确认。直接跳过确认又容易误删。我选择把下滑当作本轮标记，让人一次看完，再决定哪些真的要删。</p>
+<div class="bench">
+<div class="mock">
+<figure><figcaption>1.2.0　逐张提交</figcaption><img alt="旧版下滑两次后，图库已收到删除请求" src="media/two1.2.0.png" loading="lazy"></figure>
+<figure><figcaption>1.2.1　可撤回</figcaption><img alt="新版下滑两次后显示待删除两张和撤回入口" src="media/two1.2.1.png" loading="lazy"></figure>
+</div>
+<div class="playback">
+<div class="eyebrow">对照测试　/　模拟图库</div>
+<h3>同样选中 10 张，<br>删除请求从 10 次变为 1 次。</h3>
+<div class="track"><div>1.2.0 · 逐张请求 <strong id="old">10 次</strong></div><div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="track"><div>1.2.1 · 汇总请求 <strong id="new">1 次</strong></div><div class="batch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="replay" hidden><div id="phase" aria-live="polite">退出并确认后，新版合并提交了 10 张。</div>
+<label for="scrub">拖动查看下滑与退出过程</label><input type="range" min="0" max="11" value="11" id="scrub" aria-label="对照回放步骤"><div class="scale"><span>开始</span><span>逐张下滑</span><span>退出确认</span></div>
+<button id="run" type="button">重播对照过程</button></div>
+</div></div>
+<aside><strong>如何验证</strong><p>我在浏览器中运行 1.2.0 和 1.2.1 的应用界面，用同一组 11 个模拟图库文件，分别连续下滑 10 次，记录应用向图库发出的删除请求。新版在筛选期间没有发出请求，退出并确认后提交一批。两张截图展示下滑两次后的界面。</p>
+<p>图中只统计删除请求。系统可能另行弹窗，实际用时和误删率还需要真人测试。</p></aside>
+</section>
+<section id="check" class="chapter"><div class="eyebrow">03　/　验收与下一步</div><h2>少打断之后，还要检查什么？</h2>
+<div class="columns"><div><h3>已通过的模拟测试</h3>
+<dl><dt>拒绝授权</dt><dd>拒绝读取权限后，没有读取任何图库文件。授权后才能扫描，重新进入只读取新增项。</dd>
+<dt>中途取消</dt><dd>把 301 张分成 300 张和 1 张两批。首批成功、第二批取消时，清单只留下未处理的 1 张，重试也只提交这一张。</dd>
+<dt>非筛选入口</dt><dd>其他删除入口继续要求应用确认。若照片在提交前发生变化，停止本次删除。</dd></dl></div>
+<div><h3>下一轮怎么衡量效果</h3>
+<dl><dt>筛选更快，误删风险不升高</dt><dd>让体验者交替使用两版筛选同一组示例照片，比较完成时间中位数和错删张数。若错删增多，即使用时缩短，也优先改进退出核对。</dd>
+<dt>收藏真的被用起来</dt><dd>让体验者收藏旅行截图，一周后尝试找回计划。分别统计能独立找回计划、完成至少一步的体验者占比。找不到就调整入口，找到了却没动手就检查计划是否具体。</dd>
+<dt>大相册浏览更流畅</dt><dd>针对进入相册、滚动和切页卡顿，在同一台手机上用不同规模的图库复测首屏时间与掉帧，再决定是否优先改造列表加载。</dd></dl></div></div>
+</section>
+<div class="more"><a class="action primary" href="design.html">查看产品设计作品集<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action" href="demo.html">观看 60 秒产品演示<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke-width="1"/></svg></a></div>
+</main>
+<footer>产品设计与开发 · 杜承霖<a href="index.html" class="crosslink">返回体验页<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<script src="process.js"></script></body></html>
